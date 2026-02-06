@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PushSubscribe from "../../components/PushSubscribe.astro";
+import { getCollection } from "astro:content";
+
+const posts = (
+  await getCollection("blog", ({ data }) => data.draft !== true)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Blog — Jeevanantham" description="Blog and updates.">
+  <main class="max-w-4xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-8">
+      Blog
+    </h1>
+    <div class="mb-8">
+      <PushSubscribe publicKey={import.meta.env.PUBLIC_VAPID_PUBLIC_KEY} />
+    </div>
+    <ul class="space-y-6">
+      {
+        posts.map((post) => (
+          <li>
+            <a
+              href={`/blog/${post.id}`}
+              class="block p-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500/50 transition-colors"
+            >
+              <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">
+                {post.data.title}
+              </h2>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                {post.data.description}
+              </p>
+              <time
+                class="mt-2 block text-xs text-slate-500"
+                datetime={post.data.pubDate.toISOString()}
+              >
+                {post.data.pubDate.toLocaleDateString()}
+              </time>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</BaseLayout>

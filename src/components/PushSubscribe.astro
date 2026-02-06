@@ -1,0 +1,92 @@
+---
+// Optional "Subscribe to blog updates" UI. Requires push_subscriptions table in Supabase and PUBLIC_VAPID_PUBLIC_KEY.
+interface Props {
+  publicKey?: string;
+}
+const { publicKey = "" } = Astro.props;
+---
+
+<div
+  id="push-subscribe-root"
+  class="rounded-lg border border-slate-200 dark:border-slate-700 p-4"
+  data-vapid-public-key={publicKey}
+>
+  <p class="text-sm text-slate-600 dark:text-slate-400 mb-2">
+    Get notified when new posts are published.
+  </p>
+  <button
+    type="button"
+    id="push-subscribe-btn"
+    class="px-4 py-2 text-sm rounded bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+  >
+    Subscribe to updates
+  </button>
+  <p
+    id="push-subscribe-status"
+    class="mt-2 text-xs text-slate-500 hidden"
+    role="status"
+  >
+  </p>
+</div>
+<script>
+  (function () {
+    const root = document.getElementById("push-subscribe-root");
+    const btn = document.getElementById("push-subscribe-btn");
+    const status = document.getElementById("push-subscribe-status");
+    const vapidKey = root?.getAttribute("data-vapid-public-key") || "";
+    if (!btn || !status) return;
+    btn.addEventListener("click", async function () {
+      if (!vapidKey) {
+        status.textContent =
+          "Push not configured (missing PUBLIC_VAPID_PUBLIC_KEY).";
+        status.classList.remove("hidden");
+        return;
+      }
+      if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+        status.textContent = "Push not supported in this browser.";
+        status.classList.remove("hidden");
+        return;
+      }
+      try {
+        const reg = await navigator.serviceWorker
+          .register("/sw.js")
+          .catch(function () {
+            return null;
+          });
+        if (!reg) {
+          status.textContent = "Service worker not available.";
+          status.classList.remove("hidden");
+          return;
+        }
+        const sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: vapidKey,
+        });
+        const payload = {
+          endpoint: sub.endpoint,
+          keys: {
+            p256dh: btoa(
+              String.fromCharCode(...new Uint8Array(sub.getKey("p256dh")!))
+            ),
+            auth: btoa(
+              String.fromCharCode(...new Uint8Array(sub.getKey("auth")!))
+            ),
+          },
+          user_agent: navigator.userAgent,
+        };
+        const res = await fetch("/api/push-subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) status.textContent = "Subscribed!";
+        else status.textContent = "Subscription failed.";
+        status.classList.remove("hidden");
+      } catch (e) {
+        status.textContent =
+          "Error: " + (e instanceof Error ? e.message : "Unknown");
+        status.classList.remove("hidden");
+      }
+    });
+  })();
+</script>

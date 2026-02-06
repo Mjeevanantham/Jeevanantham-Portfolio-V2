@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BookingCTA from "../components/BookingCTA.astro";
+const plans = [
+  {
+    name: "Starter",
+    price: "—",
+    description: "Small projects and consultations.",
+    features: ["Up to 5 hours", "Email support"],
+  },
+  {
+    name: "Pro",
+    price: "—",
+    description: "Ongoing development and support.",
+    features: ["Monthly retainer", "Priority support", "Calls included"],
+  },
+  {
+    name: "Enterprise",
+    price: "—",
+    description: "Custom agreements.",
+    features: ["Dedicated support", "SLA", "Custom scope"],
+  },
+];
+const bookingEmbedUrl = import.meta.env.PUBLIC_BOOKING_EMBED_URL;
+---
+
+<BaseLayout title="Pricing — Jeevanantham" description="Packages and pricing.">
+  <main class="max-w-6xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-8">
+      Pricing
+    </h1>
+    <p class="text-slate-600 dark:text-slate-400 mb-12 max-w-2xl">
+      Choose a package that fits your needs. Contact for exact rates.
+    </p>
+    <div class="grid gap-6 sm:grid-cols-3">
+      {
+        plans.map((plan) => (
+          <article class="p-6 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50">
+            <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">
+              {plan.name}
+            </h2>
+            <p class="mt-2 text-2xl font-bold text-blue-600 dark:text-blue-400">
+              {plan.price}
+            </p>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">
+              {plan.description}
+            </p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              {plan.features.map((f) => (
+                <li>• {f}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </main>
+  <BookingCTA embedUrl={bookingEmbedUrl} title="Book a call" />
+</BaseLayout>

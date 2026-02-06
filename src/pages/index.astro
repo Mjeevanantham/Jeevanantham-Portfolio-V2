@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Jeevanantham — Developer & Consultant"
+  description="Personal portfolio and blog."
+>
+  <main
+    class="min-h-screen flex flex-col items-center justify-center px-4 py-12"
+  >
+    <section
+      class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 max-w-5xl mx-auto text-center md:text-left"
+    >
+      <img
+        src="/my_photo.png"
+        alt="Jeevanantham"
+        width="280"
+        height="280"
+        class="rounded-full object-cover w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 ring-4 ring-slate-200 dark:ring-slate-700 shadow-xl"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div>
+        <h1
+          class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-100"
+        >
+          Jeevanantham Portfolio V2
+        </h1>
+        <p class="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-xl">
+          Fast, modern personal portfolio with services, projects, blog, and
+          contact.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4 justify-center md:justify-start">
+          <a
+            href="/contact"
+            class="px-6 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+            >Get in touch</a
+          >
+          <a
+            href="/projects"
+            class="px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-600 hover:border-blue-500 transition-colors"
+            >View projects</a
+          >
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

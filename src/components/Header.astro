@@ -1,0 +1,59 @@
+---
+const currentPath = Astro.url.pathname;
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/projects", label: "Projects" },
+  { href: "/process", label: "Process" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
+  { href: "/admin", label: "Admin" },
+];
+---
+
+<header
+  class="border-b border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 backdrop-blur sticky top-0 z-10"
+>
+  <nav
+    class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4"
+    aria-label="Main navigation"
+  >
+    <a
+      href="/"
+      class="text-xl font-semibold text-slate-900 dark:text-slate-100 hover:opacity-80"
+      >Jeevanantham</a
+    >
+    <div class="flex items-center gap-4">
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Toggle dark mode"
+        class="p-2 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400"
+      >
+        <span class="dark:hidden">Dark</span>
+        <span class="hidden dark:inline">Light</span>
+      </button>
+      <ul class="flex flex-wrap gap-6">
+        {
+          navLinks.map(({ href, label }) => (
+            <li>
+              <a
+                href={href}
+                class:list={[
+                  "text-sm font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors",
+                  currentPath === href ||
+                  (href !== "/" && currentPath.startsWith(href))
+                    ? "text-blue-600 dark:text-blue-400"
+                    : "text-slate-600 dark:text-slate-400",
+                ]}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</header>

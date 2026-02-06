@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects } from "../data/projects";
+---
+
+<BaseLayout title="Projects — Jeevanantham" description="Project showcase.">
+  <main class="max-w-6xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-8">
+      Projects
+    </h1>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        projects.map((p) => (
+          <article class="p-6 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 hover:border-blue-500/50 transition-colors">
+            <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-2">
+              {p.href ? (
+                <a
+                  href={p.href}
+                  class="hover:text-blue-600 dark:hover:text-blue-400"
+                >
+                  {p.title}
+                </a>
+              ) : (
+                p.title
+              )}
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 mb-4">
+              {p.description}
+            </p>
+            <ul class="flex flex-wrap gap-2">
+              {p.tags.map((tag) => (
+                <li>
+                  <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400">
+                    {tag}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

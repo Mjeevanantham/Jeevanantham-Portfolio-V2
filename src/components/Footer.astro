@@ -1,0 +1,21 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  class="border-t border-slate-200 dark:border-slate-700 mt-auto py-8 px-4"
+>
+  <div
+    class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 dark:text-slate-400"
+  >
+    <p>© {currentYear} Jeevanantham. All rights reserved.</p>
+    <div class="flex gap-6">
+      <a href="/contact" class="hover:text-blue-600 dark:hover:text-blue-400"
+        >Contact</a
+      >
+      <a href="/blog" class="hover:text-blue-600 dark:hover:text-blue-400"
+        >Blog</a
+      >
+    </div>
+  </div>
+</footer>

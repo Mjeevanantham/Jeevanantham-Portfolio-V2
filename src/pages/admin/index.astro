@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAdminSession } from "../../lib/adminAuth";
+import { getSupabase } from "../../services/api/supabase";
+
+const session = await getAdminSession(Astro.cookies);
+if (!session) {
+  return Astro.redirect("/admin/login");
+}
+
+const { data: contacts, error } = await getSupabase()
+  .from("contacts")
+  .select("id, name, email, message, created_at")
+  .order("created_at", { ascending: false });
+---
+
+<BaseLayout title="Admin — Jeevanantham" description="Admin dashboard.">
+  <main class="max-w-6xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-8">
+      Admin
+    </h1>
+    <p class="text-slate-600 dark:text-slate-400 mb-8">
+      Contact submissions. Add blog posts as markdown in <code
+        class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-700"
+        >src/content/blog/</code
+      >. Trigger push/email via <code
+        class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-700"
+        >/api/notify-push</code
+      > when publishing.
+    </p>
+    <section aria-labelledby="contacts-heading">
+      <h2
+        id="contacts-heading"
+        class="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-4"
+      >
+        Contacts
+      </h2>
+      {
+        error ? (
+          <p class="text-red-600 dark:text-red-400">
+            Failed to load contacts. Ensure the <code>contacts</code> table
+            exists.
+          </p>
+        ) : !contacts?.length ? (
+          <p class="text-slate-500">No submissions yet.</p>
+        ) : (
+          <div class="overflow-x-auto">
+            <table class="w-full border border-slate-200 dark:border-slate-700 rounded-lg">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/50">
+                  <th class="text-left p-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+                    Date
+                  </th>
+                  <th class="text-left p-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+                    Name
+                  </th>
+                  <th class="text-left p-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+                    Email
+                  </th>
+                  <th class="text-left p-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+                    Message
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {contacts.map((c) => (
+                  <tr class="border-t border-slate-200 dark:border-slate-700">
+                    <td class="p-3 text-sm text-slate-600 dark:text-slate-400">
+                      {c.created_at
+                        ? new Date(c.created_at).toLocaleString()
+                        : "—"}
+                    </td>
+                    <td class="p-3 text-sm text-slate-900 dark:text-slate-100">
+                      {c.name}
+                    </td>
+                    <td class="p-3 text-sm">
+                      <a
+                        href={`mailto:${c.email}`}
+                        class="text-blue-600 dark:text-blue-400 hover:underline"
+                      >
+                        {c.email}
+                      </a>
+                    </td>
+                    <td
+                      class="p-3 text-sm text-slate-600 dark:text-slate-400 max-w-md truncate"
+                      title={c.message}
+                    >
+                      {c.message}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+    </section>
+    <p class="mt-8">
+      <a href="/admin/login" class="text-sm text-slate-500 hover:underline"
+        >Re-login</a
+      >
+    </p>
+  </main>
+</BaseLayout>
